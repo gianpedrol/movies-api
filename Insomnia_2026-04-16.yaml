@@ -1,0 +1,252 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: gianfranco-teste API
+meta:
+  id: wrk_03c5535cdd034e05a3c7ac1cd64cc0f4
+  created: 1776342884560
+  modified: 1776342884560
+  description: ""
+collection:
+  - name: Auth
+    meta:
+      id: fld_d9a3eadecccf4bfd8618defcab7b6626
+      created: 1776342884573
+      modified: 1776344081366
+      sortKey: -1776342884573
+      description: ""
+    children:
+      - url: "{{ base_url }}/register"
+        name: Register
+        meta:
+          id: req_d2938123814b4b64ad0ef070272c4cc3
+          created: 1776342884576
+          modified: 1776344245273
+          isPrivate: false
+          description: ""
+          sortKey: -1776342884576
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Gianfranco Pedrol",
+              "email": "gianfrancoteste@example.com",
+              "password": "123456",
+              "password_confirmation": "123456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Accept
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ base_url }}/login"
+        name: Login
+        meta:
+          id: req_562c6aa33ebe43cbb096049734c1bd0f
+          created: 1776342884578
+          modified: 1776343885072
+          isPrivate: false
+          description: ""
+          sortKey: -1776342884578
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "usuario2@teste.com",
+              "password": "password123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Accept
+            value: application/json
+        scripts:
+          afterResponse: |-
+            const json = await insomnia.response.json();
+            if (json.token) {
+              insomnia.environment.set('token', json.token);
+            }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Movies
+    meta:
+      id: fld_22268cc664fd4dc6afcddd8b0a3b2080
+      created: 1776342884574
+      modified: 1776342884574
+      sortKey: -1776342884574
+      description: ""
+    children:
+      - url: "{{ base_url }}/movies/list"
+        name: List Movies
+        meta:
+          id: req_ed748ab772824d249d36ab9bcedbf57c
+          created: 1776342884580
+          modified: 1776342894055
+          isPrivate: false
+          description: ""
+          sortKey: -1776342884580
+        method: GET
+        headers:
+          - name: Accept
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ base_url }}/movies/2"
+        name: Show Movie
+        meta:
+          id: req_e927d698e9f54332bf5874e89af9c0dc
+          created: 1776342884581
+          modified: 1776344283415
+          isPrivate: false
+          description: ""
+          sortKey: -1776342884581
+        method: GET
+        headers:
+          - name: Accept
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ base_url }}/movies/store"
+        name: Create Movie
+        meta:
+          id: req_3536e19982e8453b97a08c5956b97eed
+          created: 1776342884583
+          modified: 1776344056456
+          isPrivate: false
+          description: ""
+          sortKey: -1776342884583
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "The Matrix",
+              "release_year": 1999,
+              "summary": "A hacker discovers reality is a simulation.",
+              "poster_url": "https://example.com/matrix.jpg"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Accept
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ base_url }}/movies/2"
+        name: Update Movie
+        meta:
+          id: req_f33a36df279843a9a4ab6f6be746673c
+          created: 1776342884586
+          modified: 1776343879412
+          isPrivate: false
+          description: ""
+          sortKey: -1776342884586
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "The Matrix Reloaded",
+              "release_year": 2003,
+              "summary": "Neo continues the fight.",
+              "poster_url": "https://example.com/matrix2.jpg"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Accept
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ base_url }}/movies/2"
+        name: Delete Movie
+        meta:
+          id: req_02f95c6f613a47b68d7625e5b3c077fc
+          created: 1776342884588
+          modified: 1776344184203
+          isPrivate: false
+          description: ""
+          sortKey: -1776342884588
+        method: DELETE
+        headers:
+          - name: Accept
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_062b60bfadc1d85c7394f322acc8e11c8894b68d
+    created: 1776342884706
+    modified: 1776344081362
+environments:
+  name: Base Environment
+  meta:
+    id: env_e40754a7a39747a187bd34a45f8baaf1
+    created: 1776342884563
+    modified: 1776344081364
+    isPrivate: false
+  data:
+    base_url: http://localhost/gianfranco-teste/public/api
+    token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0L2dpYW5mcmFuY28tdGVzdGUvcHVibGljL2FwaS9sb2dpbiIsImlhdCI6MTc3NjM0NDA4MSwiZXhwIjoxNzc2MzQ3NjgxLCJuYmYiOjE3NzYzNDQwODEsImp0aSI6IjB6MUx3Zm1WWjZQZzFwcm0iLCJzdWIiOiIyIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.5HXTu_mQgBtGGyDtFpTtWKwE36l3GInWF2fTSWa6C4k
+  subEnvironments:
+    - name: New Environment
+      meta:
+        id: env_198e0448a8424eb18a335d8d7b9a1d75
+        created: 1776343028132
+        modified: 1776343028132
+        isPrivate: true
+        sortKey: 1776343028132
